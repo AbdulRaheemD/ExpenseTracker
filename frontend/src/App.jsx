@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./App.css";
 
 // Change this one line when you host the backend online (needed for the APK)
-const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/expenses/';
+const API_URL = import.meta.env.VITE_API_URL || 'https://expensetracker-bin3.onrender.com/api/expenses/';
 const CATEGORIES = ["Food", "Travel", "Shopping", "Bills", "Fun", "Other"];
 
 export default function App() {
