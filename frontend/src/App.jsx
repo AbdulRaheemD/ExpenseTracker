@@ -24,14 +24,33 @@ export default function App() {
   };
 
   useEffect(() => {
-    load();
+    let cancelled = false;
+
+    const fetchExpenses = async () => {
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error(`Server error ${res.status}`);
+        const data = await res.json();
+        if (!cancelled) {
+          setExpenses(data);
+          setError("");
+        }
+      } catch (e) {
+        if (!cancelled) setError("Cannot reach server: " + e.message);
+      }
+    };
+
+    fetchExpenses();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const addExpense = async (e) => {
     e.preventDefault();
     if (!amount || Number(amount) <= 0) return;
     try {
-      const res = await fetch(API, {
+      const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
