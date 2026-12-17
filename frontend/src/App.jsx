@@ -51,7 +51,7 @@ export default function App() {
 
   const remove = async (id) => {
     try {
-      await fetch(`${API}${id}/`, { method: "DELETE" });
+      await fetch(`${API_URL}${id}/`, { method: "DELETE" });
       load();
     } catch (err) {
       setError("Could not delete: " + err.message);
