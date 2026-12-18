@@ -256,7 +256,7 @@ export default function App() {
             {authMode === "register" && (
               <input
                 type="text"
-                placeholder="Your Name (e.g. Raheem)"
+                placeholder="Your Name "
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
                 required
