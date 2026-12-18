@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Expense Logger</string>
+    <string name="title_activity_main">Expense Logger</string>
+    <string name="package_name">com.raheem.expensetracker</string>
+    <string name="custom_url_scheme">com.raheem.expensetracker</string>
+</resources>
