@@ -4,4 +4,12 @@ from .models import Expense
 class ExpenseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Expense
-        fields = ["id", "amount", "category", "split_between", "created_at"]
+        fields = [
+            "id",
+            "amount",
+            "category",
+            "split_between",
+            "note",
+            "payment_method",
+            "created_at",
+        ]
